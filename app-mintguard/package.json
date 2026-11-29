@@ -1,0 +1,7 @@
+{
+  "name": "app-mintguard",
+  "version": "0.0.0",
+  "private": true,
+  "description": "MintGuard \u2014 BNB Chain safety checklist app",
+  "type": "module"
+}

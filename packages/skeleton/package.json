@@ -1,0 +1,26 @@
+{
+  "name": "@bones/skeleton",
+  "version": "0.0.0",
+  "description": "BONES skeleton \u2014 shared pipeline core",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "mcp": "node dist/mcp-server.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.0",
+    "fast-check": "^3.22.0",
+    "@types/node": "^22.0.0"
+  }
+}

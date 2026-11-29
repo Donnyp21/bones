@@ -1,0 +1,16 @@
+{
+  "name": "bones",
+  "private": true,
+  "version": "0.0.0",
+  "description": "BONES — verifiable agent tool skeleton",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "app-claimcheck",
+    "app-mintguard"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

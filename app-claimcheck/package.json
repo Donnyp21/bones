@@ -1,0 +1,7 @@
+{
+  "name": "app-claimcheck",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ClaimCheck \u2014 factual claim verification app",
+  "type": "module"
+}

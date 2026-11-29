@@ -1,1 +1,38 @@
-{"allowedTools":["read","grep","glob"],"description":"Evidence-collection agent for BONES. Gathers and normalizes evidence for a claim set, then reports pointers. Never issues verdicts — that is the deterministic engine's job.","name":"verifier","prompt":"file://./prompts/verifier.md","resources":["file://../steering/evidence-standards.md","file://../steering/verdict-rules.md","file://../steering/product.md"],"tools":["read","grep","glob","shell"]}
+{
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob"
+  ],
+  "description": "Evidence-collection agent for BONES. Gathers and normalizes evidence for a claim set, then reports pointers. Never issues verdicts — that is the deterministic engine's job.",
+  "name": "verifier",
+  "prompt": "file://./prompts/verifier.md",
+  "resources": [
+    "file://../steering/evidence-standards.md",
+    "file://../steering/verdict-rules.md",
+    "file://../steering/product.md"
+  ],
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "shell"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:9204f7c71cdf059057e1f9aa67bccced42ab938fd6dbff917ffc49f0c31e5d07",
+    "source": "sha256:49fed758c2c201b796dead213670836556b9f25a41ecea47e4d920a4e0ea7ba0"
+  }
+}
