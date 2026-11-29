@@ -1,0 +1,1 @@
+{"mcpServers":{"bones":{"args":["--prefix","packages/skeleton","run","--silent","mcp"],"autoApprove":["run_verification"],"command":"npm","disabled":false,"env":{}}}}
