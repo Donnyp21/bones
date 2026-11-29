@@ -31,8 +31,23 @@ bones/
 |           |-- pipeline.test.ts
 |           `-- mcp.test.ts
 |-- app-claimcheck/        ClaimCheck app (factual claim verification)
+|   |-- src/
+|   |   |-- input.ts       Claim-set format: parse, validate, bind evidence
+|   |   |-- run.ts         localFetcher + runClaimCheck over the skeleton
+|   |   `-- cli.ts         CLI (report to stdout, exit codes 0/1/2)
+|   |-- examples/scout-report/   Worked example: all three verdicts, offline
+|   `-- test/              Input binding + end-to-end verdict tests
 `-- app-mintguard/         MintGuard app (BNB Chain safety checklist)
 ```
+
+## ClaimCheck demo
+
+```bash
+npm run demo -w @bones/claimcheck
+```
+
+Fact-checks a scout report against its named evidence and prints the signed
+report (4 VERIFIED, 1 CONTRADICTED, 2 UNVERIFIABLE for the bundled example).
 
 ## How to run tests
 

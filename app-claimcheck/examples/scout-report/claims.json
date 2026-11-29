@@ -1,0 +1,93 @@
+{
+  "title": "Scout report fact-check — HIGHWATER submission — 2026-11-29",
+  "claims": [
+    {
+      "id": "submission-id",
+      "kind": "value",
+      "subject": "HIGHWATER submission ID on make.fun",
+      "expected": "01a2216e-767a-7494-bcfe-cd7f5a26b75f",
+      "note": "Should match the canonical submission identifier",
+      "evidence": [
+        {
+          "type": "json",
+          "source": "evidence/submission-record.json",
+          "path": "id"
+        }
+      ]
+    },
+    {
+      "id": "submission-status",
+      "kind": "value",
+      "subject": "HIGHWATER submission status on make.fun",
+      "expected": "finished",
+      "note": "Submission must be in finished state to qualify",
+      "evidence": [
+        {
+          "type": "json",
+          "source": "evidence/submission-record.json",
+          "path": "status"
+        }
+      ]
+    },
+    {
+      "id": "prize-pool",
+      "kind": "value",
+      "subject": "HIGHWATER prize pool in USD",
+      "expected": 2000,
+      "note": "Scout report claimed $2000; record shows $1000 — CONTRADICTED",
+      "evidence": [
+        {
+          "type": "json",
+          "source": "evidence/submission-record.json",
+          "path": "prize_usd"
+        }
+      ]
+    },
+    {
+      "id": "ctx-node-claim",
+      "kind": "value",
+      "subject": "Contextgraph Node #2467 claimable amount (CTX)",
+      "expected": 60000,
+      "evidence": [
+        {
+          "type": "json",
+          "source": "evidence/supply-snapshot.json",
+          "path": "claimable"
+        }
+      ]
+    },
+    {
+      "id": "notes-mention-verified",
+      "kind": "text",
+      "subject": "Scout notes describe the submission as API-verified",
+      "expected": "API-verified",
+      "evidence": [
+        {
+          "type": "text",
+          "source": "evidence/scout-notes.txt"
+        }
+      ]
+    },
+    {
+      "id": "payout-receipt",
+      "kind": "value",
+      "subject": "Payout receipt recorded in evidence bundle",
+      "expected": true,
+      "note": "evidence/payout-receipt.json is deliberately absent — expect UNVERIFIABLE",
+      "evidence": [
+        {
+          "type": "json",
+          "source": "evidence/payout-receipt.json",
+          "path": "paid"
+        }
+      ]
+    },
+    {
+      "id": "unbacked-claim",
+      "kind": "value",
+      "subject": "Reviewer sign-off recorded (no evidence supplied)",
+      "expected": true,
+      "note": "No evidence spec — expect UNVERIFIABLE"
+    }
+  ]
+}

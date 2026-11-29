@@ -1,0 +1,12 @@
+Scout report — HIGHWATER submission — 2026-11-29
+
+Submission 01a2216e-767a-7494-bcfe-cd7f5a26b75f (HIGHWATER, make-minecraft-01) was
+located on make.fun. Status confirmed as "finished" via API-verified read of the
+submission record. Prize pool listed as $1000 USD in the official record.
+
+Contextgraph snapshot: Node #2467 (Graph 2) carries a claimable amount of
+60,000 CTX.
+
+No payout receipt located in the evidence bundle.
+
+Reviewed by: bones-scout-agent
