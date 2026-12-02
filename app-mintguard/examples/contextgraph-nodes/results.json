@@ -1,0 +1,227 @@
+{
+  "claims": [
+    {
+      "id": "contract-exists",
+      "kind": "value",
+      "subject": "Contract bytecode exists on BSC",
+      "expected": true
+    },
+    {
+      "id": "source-verified",
+      "kind": "value",
+      "subject": "Contract source is verified on Sourcify",
+      "expected": true
+    },
+    {
+      "id": "mint-function-present",
+      "kind": "value",
+      "subject": "ABI contains at least one mint-pattern function",
+      "expected": true
+    },
+    {
+      "id": "mint-price-zero",
+      "kind": "value",
+      "subject": "Mint price is zero (free mint)",
+      "expected": 0
+    },
+    {
+      "id": "supply-not-exhausted",
+      "kind": "value",
+      "subject": "Current supply is below the max supply cap",
+      "expected": true
+    },
+    {
+      "id": "mint-open",
+      "kind": "value",
+      "subject": "Minting is currently open",
+      "expected": true
+    },
+    {
+      "id": "owner-known",
+      "kind": "value",
+      "subject": "Contract owner address is accessible",
+      "expected": true
+    },
+    {
+      "id": "ownership-renounced",
+      "kind": "value",
+      "subject": "Contract ownership has been renounced (owner is zero address)",
+      "expected": true
+    }
+  ],
+  "verdicts": [
+    {
+      "claimId": "contract-exists",
+      "verdict": "VERIFIED",
+      "results": [
+        {
+          "checkId": "exact-value",
+          "claimId": "contract-exists",
+          "outcome": "pass",
+          "pointers": [
+            {
+              "source": "https://bsc-dataseed.binance.org",
+              "locator": "eth_getCode(0x189db6602b8d41a0d14cccc9e999dc3af895c3f2) → 10163 bytes"
+            }
+          ],
+          "detail": "expected true, found true at https://bsc-dataseed.binance.org / eth_getCode(0x189db6602b8d41a0d14cccc9e999dc3af895c3f2) → 10163 bytes"
+        }
+      ],
+      "pointers": [
+        {
+          "source": "https://bsc-dataseed.binance.org",
+          "locator": "eth_getCode(0x189db6602b8d41a0d14cccc9e999dc3af895c3f2) → 10163 bytes"
+        }
+      ]
+    },
+    {
+      "claimId": "source-verified",
+      "verdict": "VERIFIED",
+      "results": [
+        {
+          "checkId": "exact-value",
+          "claimId": "source-verified",
+          "outcome": "pass",
+          "pointers": [
+            {
+              "source": "https://sourcify.dev/server/v2/contract/56/0x189db6602b8d41a0d14cccc9e999dc3af895c3f2?fields=abi",
+              "locator": "Sourcify v2 match=\"exact_match\" creationMatch=\"exact_match\" runtimeMatch=\"exact_match\""
+            }
+          ],
+          "detail": "expected true, found true at https://sourcify.dev/server/v2/contract/56/0x189db6602b8d41a0d14cccc9e999dc3af895c3f2?fields=abi / Sourcify v2 match=\"exact_match\" creationMatch=\"exact_match\" runtimeMatch=\"exact_match\""
+        }
+      ],
+      "pointers": [
+        {
+          "source": "https://sourcify.dev/server/v2/contract/56/0x189db6602b8d41a0d14cccc9e999dc3af895c3f2?fields=abi",
+          "locator": "Sourcify v2 match=\"exact_match\" creationMatch=\"exact_match\" runtimeMatch=\"exact_match\""
+        }
+      ]
+    },
+    {
+      "claimId": "mint-function-present",
+      "verdict": "VERIFIED",
+      "results": [
+        {
+          "checkId": "exact-value",
+          "claimId": "mint-function-present",
+          "outcome": "pass",
+          "pointers": [
+            {
+              "source": "https://sourcify.dev/server/v2/contract/56/0x189db6602b8d41a0d14cccc9e999dc3af895c3f2?fields=abi",
+              "locator": "ABI mint functions: mintFree, mintFreePass, mintPaid, mintPaidPass"
+            }
+          ],
+          "detail": "expected true, found true at https://sourcify.dev/server/v2/contract/56/0x189db6602b8d41a0d14cccc9e999dc3af895c3f2?fields=abi / ABI mint functions: mintFree, mintFreePass, mintPaid, mintPaidPass"
+        }
+      ],
+      "pointers": [
+        {
+          "source": "https://sourcify.dev/server/v2/contract/56/0x189db6602b8d41a0d14cccc9e999dc3af895c3f2?fields=abi",
+          "locator": "ABI mint functions: mintFree, mintFreePass, mintPaid, mintPaidPass"
+        }
+      ]
+    },
+    {
+      "claimId": "mint-price-zero",
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "checkId": "numeric-value",
+          "claimId": "mint-price-zero",
+          "outcome": "inconclusive",
+          "pointers": [],
+          "detail": "no numeric evidence items"
+        }
+      ],
+      "pointers": []
+    },
+    {
+      "claimId": "supply-not-exhausted",
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "checkId": "exact-value",
+          "claimId": "supply-not-exhausted",
+          "outcome": "inconclusive",
+          "pointers": [],
+          "detail": "no usable evidence items"
+        }
+      ],
+      "pointers": []
+    },
+    {
+      "claimId": "mint-open",
+      "verdict": "VERIFIED",
+      "results": [
+        {
+          "checkId": "exact-value",
+          "claimId": "mint-open",
+          "outcome": "pass",
+          "pointers": [
+            {
+              "source": "https://bsc-dataseed.binance.org",
+              "locator": "eth_call mintOpen() → 0x0000000000000000000000000000000000000000000000000000000000000001 (true)"
+            }
+          ],
+          "detail": "expected true, found true at https://bsc-dataseed.binance.org / eth_call mintOpen() → 0x0000000000000000000000000000000000000000000000000000000000000001 (true)"
+        }
+      ],
+      "pointers": [
+        {
+          "source": "https://bsc-dataseed.binance.org",
+          "locator": "eth_call mintOpen() → 0x0000000000000000000000000000000000000000000000000000000000000001 (true)"
+        }
+      ]
+    },
+    {
+      "claimId": "owner-known",
+      "verdict": "VERIFIED",
+      "results": [
+        {
+          "checkId": "exact-value",
+          "claimId": "owner-known",
+          "outcome": "pass",
+          "pointers": [
+            {
+              "source": "https://bsc-dataseed.binance.org",
+              "locator": "eth_call owner() → 0x34cfe8057706ab502eaa902c4d831e82838779ab; privileged functions: openGenesis, renounceOwnership, setBaseURI, setMintOpen, setPassAddress, transferOwnership, withdraw"
+            }
+          ],
+          "detail": "expected true, found true at https://bsc-dataseed.binance.org / eth_call owner() → 0x34cfe8057706ab502eaa902c4d831e82838779ab; privileged functions: openGenesis, renounceOwnership, setBaseURI, setMintOpen, setPassAddress, transferOwnership, withdraw"
+        }
+      ],
+      "pointers": [
+        {
+          "source": "https://bsc-dataseed.binance.org",
+          "locator": "eth_call owner() → 0x34cfe8057706ab502eaa902c4d831e82838779ab; privileged functions: openGenesis, renounceOwnership, setBaseURI, setMintOpen, setPassAddress, transferOwnership, withdraw"
+        }
+      ]
+    },
+    {
+      "claimId": "ownership-renounced",
+      "verdict": "CONTRADICTED",
+      "results": [
+        {
+          "checkId": "exact-value",
+          "claimId": "ownership-renounced",
+          "outcome": "fail",
+          "pointers": [
+            {
+              "source": "https://bsc-dataseed.binance.org",
+              "locator": "eth_call owner() → 0x34cfe8057706ab502eaa902c4d831e82838779ab (zero=false)"
+            }
+          ],
+          "detail": "expected true, found false at https://bsc-dataseed.binance.org / eth_call owner() → 0x34cfe8057706ab502eaa902c4d831e82838779ab (zero=false)"
+        }
+      ],
+      "pointers": [
+        {
+          "source": "https://bsc-dataseed.binance.org",
+          "locator": "eth_call owner() → 0x34cfe8057706ab502eaa902c4d831e82838779ab (zero=false)"
+        }
+      ]
+    }
+  ],
+  "digest": "839feb9297fa01b262f15d974be3cd0e88e1f598aa36292c6f6a653e09a2fcc8"
+}

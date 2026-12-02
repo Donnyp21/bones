@@ -38,6 +38,15 @@ bones/
 |   |-- examples/scout-report/   Worked example: all three verdicts, offline
 |   `-- test/              Input binding + end-to-end verdict tests
 `-- app-mintguard/         MintGuard app (BNB Chain safety checklist)
+    |-- src/
+    |   |-- keccak.ts      Pure-TS Keccak-256 + function selectors
+    |   |-- input.ts       Address validation (EIP-55 checksum)
+    |   |-- chain.ts       BSC JSON-RPC + Sourcify v2 clients, ABI helpers
+    |   |-- checklist.ts   The 8-line free-mint checklist + collectors
+    |   |-- run.ts         runMintGuard over the skeleton
+    |   `-- cli.ts         CLI (report to stdout, exit codes 0/1/2)
+    |-- examples/contextgraph-nodes/   Worked example: live run, all three verdicts
+    `-- test/              Keccak/input vectors, checklist paths, end-to-end verdicts
 ```
 
 ## ClaimCheck demo
@@ -48,6 +57,18 @@ npm run demo -w @bones/claimcheck
 
 Fact-checks a scout report against its named evidence and prints the signed
 report (4 VERIFIED, 1 CONTRADICTED, 2 UNVERIFIABLE for the bundled example).
+
+## MintGuard demo
+
+```bash
+npm run demo -w @bones/mintguard
+```
+
+Runs the free-mint safety checklist live over a real BSC contract
+(Contextgraph v2 Nodes) using only public reads — BSC JSON-RPC
+(`eth_getCode`/`eth_call`) and the Sourcify v2 API — and prints the signed
+report (5 VERIFIED, 1 CONTRADICTED, 2 UNVERIFIABLE at recording time).
+MintGuard never signs or sends anything; it only reads.
 
 ## How to run tests
 
