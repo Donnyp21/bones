@@ -1,7 +1,32 @@
 {
-  "name": "app-mintguard",
+  "name": "@bones/mintguard",
   "version": "0.0.0",
-  "private": true,
-  "description": "MintGuard \u2014 BNB Chain safety checklist app",
-  "type": "module"
+  "description": "MintGuard — BNB Chain free-mint safety checklist app built on @bones/skeleton",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mintguard": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "demo": "node --import tsx/esm src/cli.ts 0x189DB6602B8D41a0d14CcCc9e999DC3aF895c3f2 || [ $? -eq 1 ]"
+  },
+  "dependencies": {
+    "@bones/skeleton": "0.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0"
+  }
 }
