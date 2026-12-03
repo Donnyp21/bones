@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BONES — a skeleton for verifiable agent tools</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0d1117; color: #e6edf3; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 56px; margin: 0 0 4px; letter-spacing: 2px; color: #f0e6d6; }
+  .tag { color: #ffa428; font-size: 20px; margin: 0 0 28px; }
+  h2 { margin-top: 40px; color: #f0e6d6; }
+  p, li { line-height: 1.55; }
+  .card { background: #161b22; border: 1px solid #2a3138; border-radius: 12px; padding: 20px 24px; margin: 18px 0; }
+  .v { color: #3fb950; font-weight: 700; }
+  .c { color: #f85149; font-weight: 700; }
+  .u { color: #d29922; font-weight: 700; }
+  code { background: #21262d; padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; }
+  pre { background: #21262d; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  a { color: #ffa428; }
+  .dim { color: #8b949e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BONES</h1>
+  <p class="tag">a skeleton for verifiable agent tools</p>
+  <p>AI agents act on claims — a scout's report, a contract's marketing page, a
+  submission record. BONES is a reusable skeleton for building agent tools that
+  <strong>don't take claims on faith</strong>: every claim is checked against
+  collected evidence by deterministic code, and only then receives a verdict —
+  <span class="v">VERIFIED</span>, <span class="c">CONTRADICTED</span>, or
+  <span class="u">UNVERIFIABLE</span>. No evidence, no verdict: the rule is
+  enforced by property-based tests, and every report is signed with a SHA-256
+  digest of its canonical form.</p>
+  <p>The skeleton is one five-stage pipeline — intake, evidence, checks,
+  verdict, report — proven by two distinct applications built on it.</p>
+
+  <h2>App 1 — ClaimCheck</h2>
+  <div class="card">
+    <p>Fact-checks a claim set against real artifacts. The shipped example
+    audits a scout report about a make.fun bounty submission and a
+    Contextgraph Node:</p>
+    <p><span class="v">4 VERIFIED</span> · <span class="c">1 CONTRADICTED</span>
+    (the scout claimed a $2,000 prize; the record says $1,000) ·
+    <span class="u">2 UNVERIFIABLE</span> (the payout receipt is absent —
+    ClaimCheck says so instead of guessing).</p>
+    <pre>npm run demo -w @bones/claimcheck</pre>
+  </div>
+
+  <h2>App 2 — MintGuard</h2>
+  <div class="card">
+    <p>Runs an 8-line free-mint safety checklist against a live BSC contract —
+    read-only, nothing signed: contract exists, source verified on Sourcify,
+    mint function present, price, supply, mint open, owner known, ownership
+    renounced. Worked example over the Contextgraph v2 Nodes contract:</p>
+    <p><span class="v">5 VERIFIED</span> · <span class="c">1 CONTRADICTED</span>
+    (ownership is <em>not</em> renounced — flagged, not hidden) ·
+    <span class="u">2 UNVERIFIABLE</span> (non-standard price and supply
+    getters MintGuard refuses to guess at).</p>
+    <pre>npm run demo -w @bones/mintguard</pre>
+    <p class="dim">Full recorded report:
+    <a href="https://github.com/Donnyp21/bones/blob/master/app-mintguard/examples/contextgraph-nodes/report.md">report.md</a></p>
+  </div>
+
+  <h2>Run it yourself</h2>
+  <pre>git clone https://github.com/Donnyp21/bones
+cd bones
+npm install
+npm test            # 165 tests, incl. property-based verdict invariants
+npm run demo -w @bones/claimcheck
+npm run demo -w @bones/mintguard   # live chain reads; needs network</pre>
+  <p>165/165 tests green, typecheck clean. Built with Kiro (specs, steering,
+  hooks, a custom verifier agent, and an MCP server) for Kiroween 2026,
+  Skeleton Crew category.</p>
+  <p><a href="https://github.com/Donnyp21/bones">Source on GitHub</a></p>
+</main>
+</body>
+</html>
